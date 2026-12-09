@@ -1,15 +1,15 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import { LOGIN_CODE_RESEND_INTERVAL_SECONDS } from '../lib';
+import { CODE_RESEND_INTERVAL_SECONDS } from '../lib/otp.constants';
 
 type ResendCodeCountdownProps = {
-  attemptId: string;
+  attemptId?: string;
   sentAt: string | number;
 };
 
 const getRemainingSeconds = (sentAtTimestamp: number): number => {
-  const expiresAt = sentAtTimestamp + LOGIN_CODE_RESEND_INTERVAL_SECONDS * 1000;
+  const expiresAt = sentAtTimestamp + CODE_RESEND_INTERVAL_SECONDS * 1000;
 
   return Math.max(0, Math.ceil(expiresAt - Date.now()) / 1000);
 };
@@ -23,7 +23,7 @@ const formatTime = (totalSeconds: number): string => {
 };
 
 export const ResendCodeCountdown = ({
-  attemptId,
+  attemptId = '',
   sentAt,
 }: ResendCodeCountdownProps) => {
   const router = useRouter();
@@ -32,7 +32,7 @@ export const ResendCodeCountdown = ({
   const hasNavigated = useRef(false);
 
   const [remainingSeconds, setRemainingSeconds] = useState(
-    LOGIN_CODE_RESEND_INTERVAL_SECONDS,
+    CODE_RESEND_INTERVAL_SECONDS,
   );
 
   useEffect(() => {

@@ -3,8 +3,11 @@
 import { redirect } from 'next/navigation';
 import { isAxiosError } from 'axios';
 import { login } from '../api';
-import { applyAuthCookies } from './apply-auth-cookies';
-import { type LoginFormValues, loginSchema } from '../model/login.schema';
+import {
+  applyAuthCookies,
+  credentialsSchema,
+  type Credentials,
+} from '@/shared/auth';
 
 export const loginAction = async (formData: FormData): Promise<void> => {
   const credentials = validateLoginForm(formData);
@@ -28,8 +31,8 @@ export const loginAction = async (formData: FormData): Promise<void> => {
   redirect(`/dashboard`);
 };
 
-const validateLoginForm = (formData: FormData): LoginFormValues => {
-  const result = loginSchema.safeParse({
+const validateLoginForm = (formData: FormData): Credentials => {
+  const result = credentialsSchema.safeParse({
     email: formData.get('email'),
     password: formData.get('password'),
   });

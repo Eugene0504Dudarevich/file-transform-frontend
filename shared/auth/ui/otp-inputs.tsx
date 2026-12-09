@@ -1,7 +1,7 @@
 'use client';
 import { ClipboardEvent, KeyboardEvent, useRef } from 'react';
-import { Input } from '@/shared/ui/input';
-import { OTP_LENGTH } from '../lib';
+import { Input } from '../../ui/input';
+import { OTP_LENGTH } from '../lib/otp.constants';
 
 type OtpInputsProps = {
   name?: string;

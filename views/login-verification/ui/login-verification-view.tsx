@@ -2,10 +2,10 @@ import Link from 'next/link';
 import {
   getVerificationErrorMessage,
   LoginVerificationForm,
-  ResendCodeCountdown,
   resendLoginCodeAction,
 } from '@/features/authenticate-user';
 import { AuthHeader } from '@/widgets/auth-header';
+import { ResendCodeCountdown } from '@/shared/auth';
 
 type LoginVerificationViewProps = {
   attemptId: string;

@@ -1,4 +1,3 @@
-export { type LoginFormValues, loginSchema } from './login.schema';
 export {
   resendLoginCodeSchema,
   type ResendLoginCodeRequest,

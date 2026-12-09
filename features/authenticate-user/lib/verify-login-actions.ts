@@ -4,7 +4,7 @@ import { redirect } from 'next/navigation';
 import { isAxiosError } from 'axios';
 import { resendLoginCodeSchema, verifyLoginSchema } from '../model';
 import { resendLoginCode, verifyLogin } from '../api';
-import { applyAuthCookies } from './apply-auth-cookies';
+import { applyAuthCookies } from '@/shared/auth';
 
 export const verifyLoginAction = async (formData: FormData): Promise<void> => {
   const attemptId = formData.get('attemptId');

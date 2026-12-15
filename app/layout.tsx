@@ -1,24 +1,27 @@
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
-import './globals.css';
+import type { ReactNode } from 'react';
 
 const inter = Inter({
   variable: '--font-inter',
   subsets: ['latin'],
 });
 
+import './globals.css';
+
 export const metadata: Metadata = {
-  title: {
-    default: 'File Transform',
-    template: '%s | File Transform',
-  },
-  description: 'Transform and manage your files in one place.',
+  title: 'File Transform',
+  description: 'Convert files between different formats.',
 };
 
-export default function RootLayout({ children }: LayoutProps<'/'>) {
-  return (
-    <html lang="en" className={`${inter.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col">{children}</body>
-    </html>
-  );
-}
+type RootLayoutProps = {
+  children: ReactNode;
+};
+
+const RootLayout = ({ children }: RootLayoutProps) => (
+  <html lang="en" className={`${inter.variable} h-full antialiased`}>
+    <body className="flex min-h-full flex-col">{children}</body>
+  </html>
+);
+
+export default RootLayout;

@@ -103,6 +103,15 @@ export const getAuthCookieHeader = async (): Promise<string> => {
     .join('; ');
 };
 
+export const getAuthCookieValues = async () => {
+  const cookieStore = await cookies();
+
+  return {
+    accessToken: cookieStore.get('access_token')?.value,
+    refreshToken: cookieStore.get('refresh_token')?.value,
+  };
+};
+
 export const clearAuthCookies = async (): Promise<void> => {
   const cookieStore = await cookies();
 

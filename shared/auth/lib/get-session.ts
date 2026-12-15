@@ -1,19 +1,26 @@
 import axios from 'axios';
 import type { Session } from '../types';
 import { apiClient } from '../../api';
-import { getAuthCookieHeader } from './auth-cookies';
+import { getAuthCookieValues } from './auth-cookies';
+import { getTokenSubject } from './get-token-subject';
 
 export const getSession = async (): Promise<Session> => {
-  const cookieHeader = await getAuthCookieHeader();
+  const { accessToken } = await getAuthCookieValues();
 
-  if (!cookieHeader) {
+  if (!accessToken) {
+    return { status: 'unauthenticated' };
+  }
+
+  const userId = getTokenSubject(accessToken);
+
+  if (!userId) {
     return { status: 'unauthenticated' };
   }
 
   try {
-    await apiClient.get('/convert/formats', {
+    await apiClient.get(`/users/${encodeURIComponent(userId)}`, {
       headers: {
-        Cookie: cookieHeader,
+        Cookie: `access_token=${encodeURIComponent(accessToken)}`,
       },
     });
 

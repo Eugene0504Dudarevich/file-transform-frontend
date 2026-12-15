@@ -1,12 +1,13 @@
-import { ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { redirect } from 'next/navigation';
 import { getSession } from '@/shared/auth';
+import { AppShell } from '@/widgets/app-shell';
 
-type DashboardLayoutProps = {
+type AuthenticatedLayoutProps = {
   children: ReactNode;
 };
 
-const DashboardLayout = async ({ children }: DashboardLayoutProps) => {
+const AuthenticatedLayout = async ({ children }: AuthenticatedLayoutProps) => {
   const session = await getSession();
 
   if (session.status === 'unauthenticated') {
@@ -17,7 +18,7 @@ const DashboardLayout = async ({ children }: DashboardLayoutProps) => {
     throw new Error('Unable to verify the authentication session.');
   }
 
-  return children;
+  return <AppShell>{children}</AppShell>;
 };
 
-export default DashboardLayout;
+export default AuthenticatedLayout;

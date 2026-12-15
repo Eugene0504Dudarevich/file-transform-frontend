@@ -50,7 +50,7 @@ export const verifyLoginAction = async (formData: FormData): Promise<void> => {
     );
   });
 
-  redirect('/dashboard');
+  redirect('/overview');
 };
 
 export const resendLoginCodeAction = async (

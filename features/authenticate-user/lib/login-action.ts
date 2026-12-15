@@ -28,7 +28,7 @@ export const loginAction = async (formData: FormData): Promise<void> => {
     redirect(`/?error=login-failed`);
   });
 
-  redirect(`/dashboard`);
+  redirect(`/overview`);
 };
 
 const validateLoginForm = (formData: FormData): Credentials => {

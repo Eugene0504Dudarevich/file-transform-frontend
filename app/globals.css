@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@source '../widgets';
 
 :root {
   color-scheme: light;

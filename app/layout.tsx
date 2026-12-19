@@ -1,13 +1,12 @@
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import type { ReactNode } from 'react';
+import './globals.css';
 
 const inter = Inter({
   variable: '--font-inter',
   subsets: ['latin'],
 });
-
-import './globals.css';
 
 export const metadata: Metadata = {
   title: 'File Transform',

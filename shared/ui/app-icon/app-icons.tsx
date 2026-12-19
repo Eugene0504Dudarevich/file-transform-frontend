@@ -1,8 +1,11 @@
 import { type ReactNode } from 'react';
 
 export type AppIconName =
+  | 'chevron-down'
+  | 'file-code'
   | 'files'
   | 'history'
+  | 'image'
   | 'overview'
   | 'profile'
   | 'roles'
@@ -22,6 +25,14 @@ export const AppIcon = ({
   className = 'size-4',
 }: DashboardIconsProps) => {
   const paths: Record<AppIconName, ReactNode> = {
+    'chevron-down': <path d="m6 9 6 6 6-6" />,
+    'file-code': (
+      <>
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+        <path d="M14 2v6h6" />
+        <path d="m10 13-2 2 2 2m4-4 2 2-2 2" />
+      </>
+    ),
     files: (
       <>
         <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
@@ -32,6 +43,13 @@ export const AppIcon = ({
       <>
         <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
         <path d="M3 3v5h5m4-1v5l3 2" />
+      </>
+    ),
+    image: (
+      <>
+        <rect x="3" y="3" width="18" height="18" rx="2" />
+        <circle cx="8.5" cy="8.5" r="1.5" />
+        <path d="m21 15-5-5L5 21" />
       </>
     ),
     overview: (
